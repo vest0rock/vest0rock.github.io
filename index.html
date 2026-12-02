@@ -1,0 +1,1378 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一牛视频_短视频创作平台_创作者社区与内容分区</title>
+<meta name="description" content="一牛视频是面向短视频创作者的视频内容平台，汇集生活纪录、美食探店、城市旅拍、知识科普等分区，提供新片上架动态、创作指南、创作者榜单与社区讨论，适合内容创作者与日常视频观众。">
+<meta name="keywords" content="短视频创作, 生活纪录, 美食探店, 城市旅拍, 创作者社区">
+<style>
+:root{
+  --ink:#14171c;
+  --ink-2:#3b4250;
+  --ink-3:#6b7383;
+  --line:#e3e6ec;
+  --line-2:#eef0f5;
+  --bg:#f6f7fa;
+  --panel:#ffffff;
+  --brand:#e8452c;
+  --brand-d:#c2331d;
+  --brand-soft:#fdece8;
+  --accent:#1f6feb;
+  --accent-soft:#e8f0fe;
+  --gold:#b8860b;
+  --gold-soft:#fbf3dd;
+  --green:#0f7a5a;
+  --green-soft:#e4f4ee;
+  --radius:14px;
+  --radius-s:8px;
+  --shadow:0 1px 2px rgba(20,23,28,.05),0 8px 24px -12px rgba(20,23,28,.16);
+  --shadow-s:0 1px 2px rgba(20,23,28,.06);
+  --ann-h:38px;
+  --head-h:64px;
+  --maxw:1340px;
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+section[id],div[id]{scroll-margin-top:calc(var(--ann-h) + var(--head-h) + 14px)}
+
+/* ============ 吸顶公告条 ============ */
+.announce{
+  position:sticky;top:0;z-index:60;height:var(--ann-h);
+  background:linear-gradient(90deg,#1b1e25,#2a2f3a 55%,#33251f);
+  color:#f2f3f6;display:flex;align-items:center;font-size:13px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.announce-in{
+  max-width:var(--maxw);margin:0 auto;padding:0 20px;width:100%;
+  display:flex;align-items:center;gap:14px;min-width:0;
+}
+.announce-dot{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  background:var(--brand);color:#fff;font-weight:700;font-size:11px;
+  padding:2px 9px;border-radius:99px;letter-spacing:.06em;
+}
+.announce-dot::before{content:"";width:5px;height:5px;border-radius:50%;background:#fff;animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.announce-track{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#d9dce4}
+.announce-track b{color:#fff;font-weight:600}
+.announce-link{flex:0 0 auto;color:#ffb9a9;font-weight:600;font-size:12.5px;white-space:nowrap}
+.announce-link:hover{color:#fff}
+
+/* ============ 吸顶页头 ============ */
+.site-head{
+  position:sticky;top:var(--ann-h);z-index:55;height:var(--head-h);
+  background:rgba(255,255,255,.94);backdrop-filter:saturate(1.6) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-in{
+  max-width:var(--maxw);margin:0 auto;height:100%;padding:0 20px;
+  display:flex;align-items:center;gap:22px;
+}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.brand-mark{width:34px;height:34px;flex:0 0 auto}
+.brand-text{font-size:19px;font-weight:800;letter-spacing:.02em}
+.brand-text em{font-style:normal;color:var(--brand)}
+.head-nav{display:flex;align-items:center;gap:4px;flex:1 1 auto;min-width:0;overflow:hidden}
+.head-nav a{
+  padding:7px 11px;border-radius:99px;font-size:14px;font-weight:500;color:var(--ink-2);
+  white-space:nowrap;transition:.15s;
+}
+.head-nav a:hover{background:var(--brand-soft);color:var(--brand-d)}
+.head-tools{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.search-box{
+  display:flex;align-items:center;gap:6px;background:var(--bg);
+  border:1px solid var(--line);border-radius:99px;padding:5px 6px 5px 13px;
+}
+.search-box input{
+  border:0;background:transparent;font-size:13.5px;width:132px;color:var(--ink);
+  outline:none;font-family:inherit;
+}
+.search-box input::placeholder{color:var(--ink-3)}
+.search-box button{
+  border:0;background:var(--brand);color:#fff;border-radius:99px;
+  font-size:12.5px;font-weight:600;padding:5px 13px;
+}
+.search-box button:hover{background:var(--brand-d)}
+.btn-ghost{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:7px 15px;border-radius:99px;font-size:13.5px;font-weight:600;
+}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-d)}
+.btn-solid{
+  border:0;background:var(--ink);color:#fff;padding:8px 16px;border-radius:99px;
+  font-size:13.5px;font-weight:600;
+}
+.btn-solid:hover{background:#000}
+
+/* ============ 首屏 ============ */
+.hero{
+  background:
+    radial-gradient(1000px 380px at 82% -60px,rgba(232,69,44,.16),transparent 62%),
+    radial-gradient(720px 320px at 8% 0%,rgba(31,111,235,.10),transparent 60%),
+    linear-gradient(180deg,#fff,#f8f9fc);
+  border-bottom:1px solid var(--line);
+}
+.hero-in{
+  max-width:var(--maxw);margin:0 auto;padding:42px 20px 46px;
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:44px;align-items:center;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+  color:var(--brand-d);background:var(--brand-soft);border:1px solid #f8d3ca;
+  padding:4px 12px;border-radius:99px;letter-spacing:.04em;
+}
+.hero h1{
+  font-size:clamp(34px,4.6vw,54px);letter-spacing:-.02em;margin:16px 0 0;
+  font-weight:800;
+}
+.hero h1 span{color:var(--brand)}
+.hero-lead{
+  margin-top:16px;font-size:16.5px;line-height:1.85;color:var(--ink-2);max-width:36em;
+}
+.hero-lead b{color:var(--ink);font-weight:700}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero-actions .cta{
+  display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:11px 22px;
+  font-size:14.5px;font-weight:700;
+}
+.cta-main{background:var(--brand);color:#fff;box-shadow:0 10px 22px -12px rgba(232,69,44,.9)}
+.cta-main:hover{background:var(--brand-d)}
+.cta-sub{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.cta-sub:hover{border-color:var(--ink-3)}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:30px;
+  border-top:1px dashed var(--line);padding-top:18px;max-width:460px;
+}
+.hero-stats dt{font-size:12px;color:var(--ink-3);letter-spacing:.02em}
+.hero-stats dd{margin:2px 0 0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.hero-stats dd small{font-size:12px;font-weight:600;color:var(--ink-3);margin-left:2px}
+
+.hero-visual{position:relative}
+.screen{
+  position:relative;border-radius:20px;overflow:hidden;background:#101318;
+  box-shadow:0 30px 60px -30px rgba(20,23,28,.55),0 2px 0 rgba(255,255,255,.4) inset;
+  border:1px solid #23272f;aspect-ratio:16/11;
+}
+.screen img{width:100%;height:100%;object-fit:cover;opacity:.86}
+.screen::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(12,14,18,.10) 0%,rgba(12,14,18,.62) 100%);
+}
+.screen-bar{
+  position:absolute;z-index:2;left:14px;top:12px;right:14px;display:flex;align-items:center;gap:8px;
+  font-size:11.5px;color:#fff;font-weight:600;
+}
+.screen-bar i{
+  width:8px;height:8px;border-radius:50%;background:#ff5f56;display:inline-block;
+  box-shadow:14px 0 0 #ffbd2e,28px 0 0 #27c93f;
+}
+.screen-bar span{margin-left:36px;background:rgba(255,255,255,.16);padding:2px 9px;border-radius:99px;letter-spacing:.04em}
+.screen-cap{
+  position:absolute;z-index:2;left:16px;right:16px;bottom:14px;color:#fff;
+}
+.screen-cap strong{display:block;font-size:15px;font-weight:700}
+.screen-cap small{display:block;font-size:12px;color:#c9ced8;margin-top:3px}
+.float-card{
+  position:absolute;z-index:3;right:-12px;bottom:-18px;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow);padding:11px 14px;display:flex;gap:10px;align-items:center;
+  min-width:186px;
+}
+.float-card .fc-ico{
+  width:34px;height:34px;border-radius:9px;background:var(--green-soft);color:var(--green);
+  display:grid;place-items:center;font-weight:800;font-size:14px;flex:0 0 auto;
+}
+.float-card b{display:block;font-size:13px}
+.float-card small{font-size:11.5px;color:var(--ink-3)}
+
+/* ============ 三栏门户 ============ */
+.portal{
+  max-width:var(--maxw);margin:0 auto;padding:34px 20px 60px;
+  display:grid;grid-template-columns:180px minmax(0,1fr) 268px;gap:26px;align-items:start;
+}
+
+/* 左频道栏 */
+.chan{
+  position:sticky;top:calc(var(--ann-h) + var(--head-h) + 16px);
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 12px;box-shadow:var(--shadow-s);
+}
+.chan h2{
+  font-size:12px;letter-spacing:.12em;color:var(--ink-3);font-weight:700;
+  padding:0 8px 10px;border-bottom:1px solid var(--line-2);margin-bottom:8px;
+}
+.chan ul{display:flex;flex-direction:column;gap:2px}
+.chan a{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:8px 9px;border-radius:var(--radius-s);font-size:13.5px;font-weight:500;color:var(--ink-2);
+}
+.chan a span{font-size:11px;color:var(--ink-3);font-weight:600}
+.chan a:hover{background:var(--brand-soft);color:var(--brand-d)}
+.chan a.is-on{background:var(--brand);color:#fff;font-weight:700}
+.chan a.is-on span{color:rgba(255,255,255,.8)}
+
+/* 中主栏 */
+.main-col{min-width:0;display:flex;flex-direction:column;gap:26px}
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;box-shadow:var(--shadow-s);
+}
+.panel-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:14px;
+  padding-bottom:12px;border-bottom:1px solid var(--line-2);margin-bottom:18px;
+}
+.panel-head h2{font-size:19px;letter-spacing:-.01em}
+.panel-head h2 small{
+  display:block;font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.02em;margin-top:3px;
+}
+.panel-more{font-size:12.5px;font-weight:700;color:var(--brand-d);white-space:nowrap}
+.panel-more:hover{text-decoration:underline}
+
+/* 概览 */
+.overview p{font-size:14.6px;color:var(--ink-2);line-height:1.95}
+.overview p+p{margin-top:12px}
+.overview b{color:var(--ink);font-weight:700}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{
+  font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:99px;
+  background:var(--bg);border:1px solid var(--line);color:var(--ink-2);
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-d);background:var(--brand-soft)}
+
+/* 精选卡片 */
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;
+  display:flex;flex-direction:column;transition:.18s;
+}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:#d6dae3}
+.card-thumb{position:relative;aspect-ratio:4/3;background:var(--line-2);overflow:hidden}
+.card-thumb img{width:100%;height:100%;object-fit:cover}
+.card-badge{
+  position:absolute;left:9px;top:9px;font-size:11px;font-weight:700;letter-spacing:.02em;
+  background:rgba(20,23,28,.78);color:#fff;padding:2px 8px;border-radius:99px;backdrop-filter:blur(4px);
+}
+.card-body{padding:12px 13px 14px;display:flex;flex-direction:column;gap:7px;flex:1 1 auto}
+.card-body h3{font-size:14.5px;line-height:1.45}
+.card-body h3 a:hover{color:var(--brand-d)}
+.card-desc{font-size:12.8px;color:var(--ink-3);line-height:1.7;flex:1 1 auto}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px}
+.card-tags span{
+  font-size:11px;color:var(--ink-2);background:var(--bg);border:1px solid var(--line-2);
+  border-radius:5px;padding:1px 6px;
+}
+.card-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:11.5px;color:var(--ink-3);font-weight:600;border-top:1px solid var(--line-2);padding-top:9px;
+}
+.card-meta .hot{color:var(--brand-d);display:inline-flex;align-items:center;gap:4px}
+.card-meta .hot::before{content:"▲";font-size:8px}
+
+/* 动态列表 */
+.updates{display:flex;flex-direction:column}
+.updates li{
+  display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:start;
+  padding:12px 0;border-bottom:1px dashed var(--line);
+}
+.updates li:last-child{border-bottom:0;padding-bottom:0}
+.updates li:first-child{padding-top:0}
+.up-time{
+  font-size:11.5px;font-weight:700;color:var(--ink-3);background:var(--bg);
+  border:1px solid var(--line-2);border-radius:6px;text-align:center;padding:3px 0;letter-spacing:.02em;
+}
+.up-time.now{background:var(--brand-soft);border-color:#f8d3ca;color:var(--brand-d)}
+.updates h3{font-size:14px;font-weight:700}
+.updates h3 a:hover{color:var(--brand-d)}
+.updates p{font-size:12.8px;color:var(--ink-3);margin-top:2px;line-height:1.65}
+
+/* 分类入口 */
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cat{
+  border:1px solid var(--line);border-radius:var(--radius-s);padding:13px 13px 12px;
+  background:linear-gradient(180deg,#fff,#fbfcfe);display:flex;flex-direction:column;gap:5px;
+  text-align:left;transition:.16s;
+}
+.cat:hover{border-color:var(--brand);background:var(--brand-soft)}
+.cat b{font-size:13.5px}
+.cat small{font-size:11.5px;color:var(--ink-3);line-height:1.55}
+.cat.is-active{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 1px var(--brand) inset}
+.cat.is-active b{color:var(--brand-d)}
+.filter-note{
+  display:none;margin-top:14px;font-size:13px;color:var(--ink-2);
+  background:var(--accent-soft);border:1px solid #cddffb;border-radius:var(--radius-s);padding:9px 13px;
+}
+.filter-note.show{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.filter-note button{
+  border:1px solid #b9d1f8;background:#fff;color:var(--accent);border-radius:99px;
+  font-size:12px;font-weight:700;padding:3px 11px;
+}
+.card.hide{display:none}
+
+/* 深度解析 */
+.deep h2{font-size:20px;margin-bottom:6px}
+.deep .deep-lead{font-size:14px;color:var(--ink-3);margin-bottom:18px}
+.deep h3{
+  font-size:15.5px;margin:20px 0 8px;padding-left:11px;position:relative;
+}
+.deep h3::before{
+  content:"";position:absolute;left:0;top:5px;bottom:5px;width:3px;border-radius:2px;
+  background:var(--brand);
+}
+.deep p{font-size:14.4px;color:var(--ink-2);line-height:1.95}
+.deep ul{margin:9px 0 0;display:flex;flex-direction:column;gap:7px}
+.deep ul li{
+  font-size:14px;color:var(--ink-2);padding-left:18px;position:relative;line-height:1.8;
+}
+.deep ul li::before{
+  content:"";position:absolute;left:4px;top:.72em;width:5px;height:5px;border-radius:50%;
+  background:var(--brand);opacity:.7;
+}
+.deep b{color:var(--ink);font-weight:700}
+.deep .hl{background:linear-gradient(180deg,transparent 62%,#ffe2a8 62%);font-weight:700;color:var(--ink)}
+
+/* 对照面板 */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.compare-col{border:1px solid var(--line);border-radius:var(--radius-s);overflow:hidden}
+.compare-col header{
+  font-size:13px;font-weight:700;padding:9px 13px;border-bottom:1px solid var(--line);
+}
+.compare-col.a header{background:var(--brand-soft);color:var(--brand-d)}
+.compare-col.b header{background:var(--accent-soft);color:#16428f}
+.compare-col ul{padding:11px 13px;display:flex;flex-direction:column;gap:8px}
+.compare-col li{font-size:13px;color:var(--ink-2);line-height:1.7;padding-left:15px;position:relative}
+.compare-col li::before{content:"·";position:absolute;left:4px;font-weight:800;color:var(--ink-3)}
+
+/* 指南步骤 */
+.steps{counter-reset:s;display:flex;flex-direction:column;gap:12px}
+.step{
+  counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:13px;
+  border:1px solid var(--line);border-radius:var(--radius-s);padding:13px 15px;background:#fff;
+}
+.step::before{
+  content:counter(s);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:var(--ink);color:#fff;font-weight:800;font-size:14px;
+}
+.step:nth-child(1)::before{background:var(--brand)}
+.step b{font-size:14px;display:block}
+.step p{font-size:13px;color:var(--ink-3);margin-top:3px;line-height:1.7}
+
+/* FAQ */
+.faq{display:flex;flex-direction:column;gap:9px}
+.faq details{
+  border:1px solid var(--line);border-radius:var(--radius-s);background:#fff;overflow:hidden;
+}
+.faq details[open]{border-color:#f0b8ab;background:#fffdfc}
+.faq summary{
+  list-style:none;cursor:pointer;padding:13px 42px 13px 15px;font-size:14px;font-weight:700;
+  position:relative;color:var(--ink);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"+";position:absolute;right:15px;top:50%;transform:translateY(-50%);
+  font-size:17px;font-weight:700;color:var(--brand);line-height:1;
+}
+.faq details[open] summary::after{content:"−"}
+.faq .ans{padding:0 15px 15px;font-size:13.4px;color:var(--ink-2);line-height:1.85}
+.faq .ans b{color:var(--ink)}
+
+/* 评论 */
+.comments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cmt{
+  border:1px solid var(--line);border-radius:var(--radius-s);padding:12px 14px;background:#fff;
+  display:flex;flex-direction:column;gap:6px;
+}
+.cmt-top{display:flex;align-items:center;gap:9px}
+.avatar{
+  width:28px;height:28px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  font-size:12px;font-weight:800;color:#fff;letter-spacing:0;
+}
+.cmt-top b{font-size:12.8px}
+.cmt-top small{font-size:11px;color:var(--ink-3);margin-left:auto}
+.cmt p{font-size:13px;color:var(--ink-2);line-height:1.75}
+.cmt p em{font-style:normal;color:var(--brand-d);font-weight:600}
+.stars{font-size:11px;color:var(--gold);letter-spacing:.1em}
+
+/* 资讯 */
+.news{display:flex;flex-direction:column;gap:14px}
+.news-item{
+  display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:start;
+  border-bottom:1px dashed var(--line);padding-bottom:14px;
+}
+.news-item:last-child{border-bottom:0;padding-bottom:0}
+.news-item img{width:132px;height:88px;object-fit:cover;border-radius:var(--radius-s);border:1px solid var(--line)}
+.news-item h3{font-size:14.5px;line-height:1.5}
+.news-item h3 a:hover{color:var(--brand-d)}
+.news-item time{font-size:11.5px;color:var(--ink-3);font-weight:600;display:block;margin:3px 0 4px}
+.news-item p{font-size:12.8px;color:var(--ink-3);line-height:1.7}
+
+/* 相关推荐 标签索引 */
+.rel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rel{
+  display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:var(--radius-s);
+  padding:11px 13px;background:#fff;transition:.15s;
+}
+.rel:hover{border-color:var(--accent);background:var(--accent-soft)}
+.rel .rel-k{
+  flex:0 0 auto;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;
+  background:var(--bg);border:1px solid var(--line);font-size:11px;font-weight:800;color:var(--ink-3);
+}
+.rel b{font-size:13.5px;display:block}
+.rel small{font-size:11.5px;color:var(--ink-3);display:block;margin-top:1px}
+
+/* 榜单 */
+.rank-list{display:flex;flex-direction:column}
+.rank{
+  display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:11px;align-items:center;
+  padding:10px 0;border-bottom:1px dashed var(--line);
+}
+.rank:last-child{border-bottom:0;padding-bottom:0}
+.rank:first-child{padding-top:0}
+.rank-n{
+  font-size:13px;font-weight:800;color:var(--ink-3);font-variant-numeric:tabular-nums;text-align:center;
+}
+.rank:nth-child(1) .rank-n{color:#d13a1f}
+.rank:nth-child(2) .rank-n{color:#c07a10}
+.rank:nth-child(3) .rank-n{color:#8b7b3a}
+.rank b{font-size:13.6px;display:block;line-height:1.45}
+.rank small{font-size:11.5px;color:var(--ink-3);display:block}
+.rank-val{
+  font-size:11.5px;font-weight:700;color:var(--brand-d);background:var(--brand-soft);
+  border-radius:5px;padding:2px 7px;white-space:nowrap;
+}
+
+/* 右侧辅助栏 */
+.side-col{display:flex;flex-direction:column;gap:20px;position:sticky;top:calc(var(--ann-h) + var(--head-h) + 16px)}
+.side-box{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 16px 18px;box-shadow:var(--shadow-s);
+}
+.side-box h2{
+  font-size:13px;font-weight:800;letter-spacing:.04em;padding-bottom:10px;
+  border-bottom:1px solid var(--line-2);margin-bottom:12px;display:flex;align-items:center;gap:7px;
+}
+.side-box h2::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--brand)}
+.side-list{display:flex;flex-direction:column;gap:11px}
+.side-list li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start}
+.side-list .num{
+  font-size:11.5px;font-weight:800;color:#fff;background:var(--ink-3);border-radius:5px;
+  text-align:center;line-height:19px;height:19px;font-variant-numeric:tabular-nums;
+}
+.side-list li:nth-child(1) .num{background:var(--brand)}
+.side-list li:nth-child(2) .num{background:#e0733f}
+.side-list li:nth-child(3) .num{background:#c99a3c}
+.side-list b{font-size:13px;display:block;line-height:1.5}
+.side-list small{font-size:11.5px;color:var(--ink-3)}
+.side-tagcloud{display:flex;flex-wrap:wrap;gap:7px}
+.side-tagcloud a{
+  font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;
+  background:var(--bg);border:1px solid var(--line);color:var(--ink-2);
+}
+.side-tagcloud a:hover{background:var(--brand-soft);border-color:#f3c4b8;color:var(--brand-d)}
+.side-note{
+  font-size:12.5px;color:var(--ink-3);line-height:1.8;background:var(--bg);
+  border:1px dashed var(--line);border-radius:var(--radius-s);padding:11px 12px;
+}
+.side-note b{color:var(--ink);display:block;margin-bottom:3px;font-size:13px}
+
+/* 页尾 */
+.site-foot{background:#14171c;color:#b6bcc9;margin-top:8px}
+.foot-in{max-width:var(--maxw);margin:0 auto;padding:44px 20px 26px}
+.foot-top{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:32px}
+.foot-brand .brand{margin-bottom:12px}
+.foot-brand .brand-text{color:#fff}
+.foot-brand p{font-size:13px;line-height:1.85;color:#8f97a6;max-width:30em}
+.foot-col h3{font-size:13px;color:#fff;margin-bottom:12px;letter-spacing:.04em}
+.foot-col ul{display:flex;flex-direction:column;gap:8px}
+.foot-col a{font-size:12.8px;color:#8f97a6}
+.foot-col a:hover{color:#fff}
+.foot-bottom{
+  margin-top:34px;padding-top:18px;border-top:1px solid #262b34;
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;
+  font-size:12px;color:#757d8b;
+}
+.foot-bottom span{line-height:1.7}
+.foot-bottom .fb-links{display:flex;gap:16px;flex-wrap:wrap}
+.foot-bottom a:hover{color:#fff}
+
+/* 无结果提示 */
+#emptyTip{
+  display:none;text-align:center;font-size:13.5px;color:var(--ink-3);
+  padding:26px 12px;border:1px dashed var(--line);border-radius:var(--radius-s);background:var(--bg);
+}
+#emptyTip.show{display:block}
+
+/* 响应式 */
+@media (max-width:1180px){
+  .portal{grid-template-columns:168px minmax(0,1fr) 244px;gap:20px}
+  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-in{gap:30px}
+}
+@media (max-width:1024px){
+  .portal{grid-template-columns:minmax(0,1fr) 260px;gap:22px}
+  .chan{
+    position:static;grid-column:1 / -1;padding:12px;
+  }
+  .chan h2{padding-left:2px}
+  .chan ul{flex-direction:row;flex-wrap:wrap;gap:6px}
+  .chan a{font-size:13px;padding:6px 10px;border:1px solid var(--line-2)}
+  .chan a span{display:none}
+  .hero-in{grid-template-columns:1fr;gap:32px}
+  .hero-visual{max-width:560px}
+  .head-nav a:nth-child(n+6){display:none}
+  .side-col{top:calc(var(--ann-h) + var(--head-h) + 12px)}
+}
+@media (max-width:900px){
+  .comments{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr 1fr;gap:26px}
+}
+@media (max-width:740px){
+  :root{--ann-h:34px;--head-h:58px}
+  body{font-size:14.5px}
+  .announce-in{padding:0 14px;gap:9px}
+  .announce-track{font-size:12px}
+  .announce-link{display:none}
+  .head-in{padding:0 14px;gap:12px}
+  .brand-text{font-size:17px}
+  .brand-mark{width:30px;height:30px}
+  .head-nav{display:none}
+  .search-box input{width:96px}
+  .search-box button{padding:5px 10px}
+  .btn-ghost{display:none}
+  .hero-in{padding:28px 14px 34px;gap:26px}
+  .hero-lead{font-size:15px}
+  .hero-stats{gap:8px;margin-top:22px;padding-top:14px}
+  .hero-stats dd{font-size:17px}
+  .float-card{right:6px;bottom:-14px;min-width:0;padding:9px 11px}
+  .portal{grid-template-columns:minmax(0,1fr);padding:20px 14px 44px;gap:18px}
+  .side-col{position:static;order:3}
+  .panel{padding:17px 15px}
+  .panel-head{flex-direction:column;align-items:flex-start;gap:4px}
+  .card-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .compare{grid-template-columns:1fr}
+  .rel-grid{grid-template-columns:1fr}
+  .news-item{grid-template-columns:96px minmax(0,1fr);gap:11px}
+  .news-item img{width:96px;height:72px}
+  .updates li{grid-template-columns:62px minmax(0,1fr);gap:11px}
+  .foot-top{grid-template-columns:1fr;gap:24px}
+  .foot-in{padding:32px 14px 20px}
+  .foot-bottom{flex-direction:column;align-items:flex-start;gap:8px}
+  .hero-visual{order:2}
+}
+@media (max-width:380px){
+  .search-box input{width:70px}
+  .cat-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- 吸顶公告条 -->
+<div class="announce" role="region" aria-label="站内更新公告">
+  <div class="announce-in">
+    <span class="announce-dot">新片</span>
+    <div class="announce-track">本周新增 <b>37 条</b> 创作者投稿 · 「城市夜行」旅拍单元开放征集 · <b>《凌晨四点的面馆》</b> 已上架第 2 集</div>
+    <a class="announce-link" href="#updates">查看更新 →</a>
+  </div>
+</div>
+
+<!-- 吸顶页头 -->
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="#top" aria-label="一牛视频首页">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="11" fill="#e8452c"/>
+        <path d="M12 12.5v15c0 1 .9 1.7 1.9 1.2l12.4-7.5c.9-.6.9-1.9 0-2.5L13.9 11.3C12.9 10.8 12 11.5 12 12.5Z" fill="#fff"/>
+        <circle cx="30.5" cy="10.5" r="3.2" fill="#ffd9d0"/>
+      </svg>
+      <span class="brand-text">一牛<em>视频</em></span>
+    </a>
+    <nav class="head-nav" aria-label="主导航">
+      <a href="#featured">精选</a>
+      <a href="#updates">上架动态</a>
+      <a href="#category">内容分区</a>
+      <a href="#deep">深度解析</a>
+      <a href="#guide">观看路径</a>
+      <a href="#rank">创作者榜</a>
+      <a href="#comments">社区</a>
+    </nav>
+    <div class="head-tools">
+      <form class="search-box" role="search" onsubmit="return false;">
+        <label for="siteSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">站内搜索</label>
+        <input id="siteSearch" type="search" placeholder="搜条目 / 分区" autocomplete="off">
+        <button type="button" id="searchBtn">查找</button>
+      </form>
+      <a class="btn-ghost" href="#comments">社区</a>
+      <a class="btn-solid" href="#featured">开始观看</a>
+    </div>
+  </div>
+</header>
+
+<!-- 首屏 -->
+<div class="hero" id="top">
+  <div class="hero-in">
+    <div class="hero-copy">
+      <span class="hero-tag">短视频创作 · 生活纪录 · 社区共看</span>
+      <h1>一牛视频</h1>
+      <p class="hero-lead">
+        一个以<b>真实生活纪录</b>为底色的短视频内容平台。分区覆盖美食探店、城市旅拍、手工技艺、户外行记、知识科普与影像实验，
+        创作者按单元投稿，观众按分区追更。这里的作品大多在 3 到 15 分钟之间，讲究<b>一条片子讲清一件事</b>。
+      </p>
+      <div class="hero-actions">
+        <a class="cta cta-main" href="#featured">看本周精选 12 条</a>
+        <a class="cta cta-sub" href="#category">按分区浏览</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>在架单元</dt><dd>1,286<small>个</small></dd></div>
+        <div><dt>本周投稿</dt><dd>37<small>条</small></dd></div>
+        <div><dt>活跃创作者</dt><dd>412<small>位</small></dd></div>
+      </dl>
+    </div>
+    <div class="hero-visual">
+      <div class="screen">
+        <div class="screen-bar"><i></i><span>正在播放 · 纪录单元</span></div>
+        <img src="https://picsum.photos/seed/yiniu-hero21/800/550" width="800" height="550" alt="凌晨面馆后厨的纪录画面" fetchpriority="high">
+        <div class="screen-cap">
+          <strong>凌晨四点的面馆 · 第 2 集</strong>
+          <small>老陈与他的 38 年老汤 · 时长 11:24</small>
+        </div>
+      </div>
+      <div class="float-card">
+        <span class="fc-ico">＋12</span>
+        <div>
+          <b>今日新增 12 条</b>
+          <small>含 3 条旅拍单元投稿</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 三栏门户 -->
+<div class="portal">
+
+  <!-- 左频道索引 -->
+  <aside class="chan" aria-label="内容频道索引">
+    <h2>内容频道</h2>
+    <ul>
+      <li><a class="is-on" href="#category">生活纪录 <span>328</span></a></li>
+      <li><a href="#category">美食探店 <span>241</span></a></li>
+      <li><a href="#category">城市旅拍 <span>196</span></a></li>
+      <li><a href="#category">手工技艺 <span>142</span></a></li>
+      <li><a href="#category">户外行记 <span>118</span></a></li>
+      <li><a href="#category">知识科普 <span>134</span></a></li>
+      <li><a href="#category">影像实验 <span>74</span></a></li>
+      <li><a href="#category">方言口述 <span>53</span></a></li>
+      <li><a href="#rank">创作者榜 <span>→</span></a></li>
+      <li><a href="#news">站内资讯 <span>→</span></a></li>
+    </ul>
+  </aside>
+
+  <!-- 中主栏 -->
+  <main class="main-col">
+
+    <!-- 1 主题领域概览 -->
+    <section class="panel overview" id="overview" aria-labelledby="overview-h">
+      <div class="panel-head">
+        <h2 id="overview-h">这个平台在上什么片<small>一牛视频的内容构成与当下看点</small></h2>
+      </div>
+      <p>
+        一牛视频的内容骨架由八个分区撑起。<b>生活纪录</b>是体量最大的一块，多数作品围绕一个具体的人、一家具体的店、一段具体的日子展开，
+        比如跟拍一位修表师傅整整一周。<b>美食探店</b>不追网红排队店，更偏向开了十几年的老铺子与小城市的路边摊。
+        <b>城市旅拍</b>以路线为单位，一条片子走完一条街或一段江岸，强调行走感而非打卡合影。
+      </p>
+      <p>
+        <b>手工技艺</b>与<b>方言口述</b>是平台辨识度较高的两个分区：前者记录竹编、打铁、裱画、制秤等具体工种的手上动作；
+        后者请老人用方言讲一件旧事，配字幕，不配音。近半年<b>户外行记</b>与<b>知识科普</b>增长明显，
+        前者以徒步、骑行、露营的完整路线为主，后者偏向博物、地理与工具原理这类能看见实物的题目。
+      </p>
+      <p>
+        影像实验是唯一不追求完整叙事的区，接受 60 秒到 3 分钟的片段式作品。如果你第一次来，
+        建议先从生活纪录与美食探店里挑两条 10 分钟左右的片子看起，再决定往哪个分区深入。
+      </p>
+      <div class="chip-row">
+        <a class="chip" href="#featured">老铺子跟拍</a>
+        <a class="chip" href="#featured">一条街走完</a>
+        <a class="chip" href="#featured">手上技艺</a>
+        <a class="chip" href="#featured">方言原声</a>
+        <a class="chip" href="#deep">单元制投稿</a>
+        <a class="chip" href="#guide">10 分钟入门</a>
+      </div>
+    </section>
+
+    <!-- 2 精选内容推荐 -->
+    <section class="panel" id="featured" aria-labelledby="featured-h">
+      <div class="panel-head">
+        <h2 id="featured-h">本周精选 12 条<small>可完整观看的单元作品</small></h2>
+        <a class="panel-more" href="#updates">全部上架动态 →</a>
+      </div>
+      <div class="card-grid" id="cardGrid">
+
+        <article class="card" data-cat="生活纪录">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/yiniu-mian48/400/300" width="400" height="300" loading="lazy" alt="凌晨四点的面馆后厨与老汤锅">
+            <span class="card-badge">生活纪录</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#updates">凌晨四点的面馆</a></h3>
+            <p class="card-desc">跟拍老陈 38 年不熄的老汤，从三点备料拍到早市收摊。第 2 集讲他为什么坚持手擀而不换机器。</p>
+            <div class="card-tags"><span>人物跟拍</span><span>单元连载</span><span>11 分钟</span></div>
+            <div class="card-meta"><span class="hot">热度 9,842</span><span>更新至 2 集</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="美食探店">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/yiniu-tandian33/400/300" width="400" height="300" loading="lazy" alt="老城区骑楼下的小吃摊">
+            <span class="card-badge">美食探店</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#news">骑楼下的六家老摊</a></h3>
+            <p class="card-desc">一条 400 米的老街，六家开了 20 年以上的摊子。片子按出摊时间排序，最后一家凌晨两点才开火。</p>
+            <div class="card-tags"><span>老街小吃</span><span>一镜到底</span><span>14 分钟</span></div>
+            <div class="card-meta"><span class="hot">热度 8,315</span><span>评分 9.1</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="城市旅拍">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/yiniu-lvpai17/400/300" width="400" height="300" loading="lazy" alt="江岸夜景与跨江大桥">
+            <span class="card-badge">城市旅拍</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#guide">沿江走九公里</a></h3>
+            <p class="card-desc">从老码头走到新桥，全程步行不剪辑跳段。中途在渡口坐了 6 分钟船，那一段保留了全部环境声。</p>
+            <div class="card-tags"><span>步行路线</span><span>环境原声</span><span>18 分钟</span></div>
+            <div class="card-meta"><span class="hot">热度 7,206</span><span>评分 8.8</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="手工技艺">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/yiniu-shougong62/400/300" width="400" height="300" loading="lazy" alt="竹编师傅手中的篾条">
+            <span class="card-badge">手工技艺</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#deep">一根篾条劈八层</a></h3>
+            <p class="card-desc">竹编师傅演示从整竹到篾条的 11 道工序，重点拍劈篾的手部特写。片中不配旁白，只留工具声。</p>
+            <div class="card-tags"><span>竹编</span><span>手部特写</span><span>9 分钟</span></div>
+            <div class="card-meta"><span class="hot">热度 6,940</span><span>评分 9.3</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="户外行记">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/yiniu-huwai25/400/300" width="400" height="300" loading="lazy" alt="山脊线上的徒步队伍与云海">
+            <span class="card-badge">户外行记</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#updates">两天一夜山脊线</a></h3>
+            <p class="card-desc">完整记录一条 22 公里山脊线的补给点、水源和撤退路口，附带每段的海拔变化，适合当路线参考看。</p>
+            <div class="card-tags"><span>徒步路线</span><span>补给点位</span><span>21 分钟</span></div>
+            <div class="card-meta"><span class="hot">热度 5,873</span><span>评分 8.6</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="知识科普">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/yiniu-kepu41/400/300" width="400" height="300" loading="lazy" alt="拆开的机械钟表机芯">
+            <span class="card-badge">知识科普</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#deep">机械钟为什么能走准</a></h3>
+            <p class="card-desc">用一台拆开的旧座钟讲清擒纵机构，全程实物演示，把摆轮、游丝、擒纵叉的关系讲成三个动作。</p>
+            <div class="card-tags"><span>工具原理</span><span>实物演示</span><span>12 分钟</span></div>
+            <div class="card-meta"><span class="hot">热度 5,120</span><span>评分 9.0</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="方言口述">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/yiniu-koushu58/400/300" width="400" height="300" loading="lazy" alt="老人坐在堂屋前讲述往事">
+            <span class="card-badge">方言口述</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#comments">渡口搬了三次家</a></h3>
+            <p class="card-desc">78 岁的摆渡人用本地话讲渡口三次迁址的经过，全程原声只配字幕。片尾附了一段 1994 年的码头录音。</p>
+            <div class="card-tags"><span>口述史</span><span>方言原声</span><span>16 分钟</span></div>
+            <div class="card-meta"><span class="hot">热度 4,806</span><span>评分 9.2</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="影像实验">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/yiniu-shiyan12/400/300" width="400" height="300" loading="lazy" alt="雨夜路灯下的固定机位画面">
+            <span class="card-badge">影像实验</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#featured">同一机位拍了一整年</a></h3>
+            <p class="card-desc">固定机位、同一角度，把 365 天的同一时刻压成 2 分 40 秒。看季节怎么在一棵树上发生。</p>
+            <div class="card-tags"><span>延时</span><span>固定机位</span><span>2 分 40 秒</span></div>
+            <div class="card-meta"><span class="hot">热度 4,531</span><span>评分 8.9</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="生活纪录">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/yiniu-xiubiao09/400/300" width="400" height="300" loading="lazy" alt="修表台前的放大镜与镊子">
+            <span class="card-badge">生活纪录</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#deep">修表铺的一周</a></h3>
+            <p class="card-desc">七天里来了 23 位客人，片子只留下 5 位。修表师傅说，最难的从来不是修，是判断该不该修。</p>
+            <div class="card-tags"><span>小店纪录</span><span>匠人手艺</span><span>13 分钟</span></div>
+            <div class="card-meta"><span class="hot">热度 4,208</span><span>评分 8.7</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="美食探店">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/yiniu-zaocan36/400/300" width="400" height="300" loading="lazy" alt="清晨早点铺的蒸笼与长队">
+            <span class="card-badge">美食探店</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#news">五点半的早点铺</a></h3>
+            <p class="card-desc">只拍一个早晨，从天没亮到卖完收摊。片子里老板说了三句话，其余全是蒸汽和碗筷的声音。</p>
+            <div class="card-tags"><span>早点</span><span>单日跟拍</span><span>8 分钟</span></div>
+            <div class="card-meta"><span class="hot">热度 3,977</span><span>评分 8.4</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="城市旅拍">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/yiniu-yexing71/400/300" width="400" height="300" loading="lazy" alt="夜班公交驶过空旷街道">
+            <span class="card-badge">城市旅拍</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#updates">夜班公交全程</a></h3>
+            <p class="card-desc">从起点站坐到终点站，一条线路 42 站，剪掉了报站声之外的一切。看完像在这个城市上了一整夜班。</p>
+            <div class="card-tags"><span>夜行</span><span>公交线路</span><span>15 分钟</span></div>
+            <div class="card-meta"><span class="hot">热度 3,614</span><span>评分 8.5</span></div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="户外行记">
+          <div class="card-thumb">
+            <img src="https://picsum.photos/seed/yiniu-qixing64/400/300" width="400" height="300" loading="lazy" alt="骑行者在清晨的乡道上">
+            <span class="card-badge">户外行记</span>
+          </div>
+          <div class="card-body">
+            <h3><a href="#guide">沿河骑三天</a></h3>
+            <p class="card-desc">三天 210 公里，片中记录了每一段的实际路况、住宿价格和两个必须绕行的施工点，实用度高于观赏度。</p>
+            <div class="card-tags"><span>长途骑行</span><span>路况记录</span><span>24 分钟</span></div>
+            <div class="card-meta"><span class="hot">热度 3,350</span><span>评分 8.3</span></div>
+          </div>
+        </article>
+
+      </div>
+      <p id="emptyTip">没有匹配的条目，换个关键词试试，比如「竹编」「夜班」「面馆」。</p>
+    </section>
+
+    <!-- 3 最新更新 -->
+    <section class="panel" id="updates" aria-labelledby="updates-h">
+      <div class="panel-head">
+        <h2 id="updates-h">上架与更新动态<small>近三日单元变动</small></h2>
+      </div>
+      <ul class="updates">
+        <li>
+          <span class="up-time now">今天</span>
+          <div><h3><a href="#featured">《凌晨四点的面馆》第 2 集上架</a></h3>
+          <p>本集聚焦手擀与机器的取舍，时长 11:24，片尾追加了老陈的一段口述。</p></div>
+        </li>
+        <li>
+          <span class="up-time now">今天</span>
+          <div><h3><a href="#news">「城市夜行」旅拍单元开放征集</a></h3>
+          <p>征集范围限定夜间拍摄的线路类作品，单条 8 至 20 分钟，截止到本月底。</p></div>
+        </li>
+        <li>
+          <span class="up-time now">今天</span>
+          <div><h3><a href="#featured">《一根篾条劈八层》评分升至 9.3</a></h3>
+          <p>进入手工技艺分区周榜第一，评论区新增 46 条关于劈篾手法的讨论。</p></div>
+        </li>
+        <li>
+          <span class="up-time">昨天</span>
+          <div><h3><a href="#featured">《沿江走九公里》开放 4K 版本</a></h3>
+          <p>原片为 1080P 上传，作者补传了 4K 母版，环境声轨未做压缩。</p></div>
+        </li>
+        <li>
+          <span class="up-time">昨天</span>
+          <div><h3><a href="#rank">创作者榜第 47 周更新</a></h3>
+          <p>「陈记镜头」连续三周第一，「竹下工坊」本周上升 9 位。</p></div>
+        </li>
+        <li>
+          <span class="up-time">昨天</span>
+          <div><h3><a href="#news">方言口述分区新增字幕校对规则</a></h3>
+          <p>要求方言原声必须附人工校对字幕，不接受机器转写直接上线。</p></div>
+        </li>
+        <li>
+          <span class="up-time">前天</span>
+          <div><h3><a href="#featured">《两天一夜山脊线》补充撤退点位</a></h3>
+          <p>作者按观众反馈补了 3 个可撤离路口，片长由 19 分钟增至 21 分钟。</p></div>
+        </li>
+        <li>
+          <span class="up-time">前天</span>
+          <div><h3><a href="#featured">《机械钟为什么能走准》上架</a></h3>
+          <p>知识科普分区本季首条实物演示作品，含三段擒纵机构慢放。</p></div>
+        </li>
+        <li>
+          <span class="up-time">前天</span>
+          <div><h3><a href="#news">影像实验分区放宽时长上限</a></h3>
+          <p>单条上限由 3 分钟调整为 4 分钟，仍需保持片段式结构。</p></div>
+        </li>
+        <li>
+          <span class="up-time">前天</span>
+          <div><h3><a href="#comments">《渡口搬了三次家》评论区开放整理</a></h3>
+          <p>作者把 1994 年码头录音的时间线整理成置顶评论，方便对照。</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4 分类入口 -->
+    <section class="panel" id="category" aria-labelledby="category-h">
+      <div class="panel-head">
+        <h2 id="category-h">按内容分区找片<small>点击分区筛选上方精选</small></h2>
+      </div>
+      <div class="cat-grid" id="catGrid">
+        <button class="cat is-active" type="button" data-filter="all"><b>全部</b><small>12 条精选作品</small></button>
+        <button class="cat" type="button" data-filter="生活纪录"><b>生活纪录</b><small>人物跟拍 · 小店纪录</small></button>
+        <button class="cat" type="button" data-filter="美食探店"><b>美食探店</b><small>老街小吃 · 单日跟拍</small></button>
+        <button class="cat" type="button" data-filter="城市旅拍"><b>城市旅拍</b><small>步行路线 · 夜间线路</small></button>
+        <button class="cat" type="button" data-filter="手工技艺"><b>手工技艺</b><small>竹编 · 打铁 · 裱画</small></button>
+        <button class="cat" type="button" data-filter="户外行记"><b>户外行记</b><small>徒步 · 骑行 · 补给点位</small></button>
+        <button class="cat" type="button" data-filter="知识科普"><b>知识科普</b><small>工具原理 · 博物地理</small></button>
+        <button class="cat" type="button" data-filter="影像实验"><b>影像实验</b><small>延时 · 固定机位</small></button>
+        <button class="cat" type="button" data-filter="方言口述"><b>方言口述</b><small>口述史 · 原声字幕</small></button>
+      </div>
+      <div class="filter-note" id="filterNote">
+        <span id="filterText">正在显示全部精选</span>
+        <button type="button" id="filterReset">清除筛选</button>
+      </div>
+    </section>
+
+    <!-- 5 深度解析 -->
+    <section class="panel deep" id="deep" aria-labelledby="deep-h">
+      <h2 id="deep-h">单元制短片，和随手拍的区别在哪</h2>
+      <p class="deep-lead">同一件事，用单元结构讲和用碎片剪辑讲，出来的东西完全不同。</p>
+
+      <h3>「单元」是这个平台的基本单位</h3>
+      <p>
+        在一牛视频，一条作品通常被称作一个<b>单元</b>。单元有明确边界：一个对象、一段时间、一个结论。
+        比如《修表铺的一周》，对象是这家铺子，时间是一周，结论是师傅那句「最难的从来不是修，是判断该不该修」。
+        单元可以连载，但每一集都应能独立看懂。这跟随手拍最大的区别是——<span class="hl">随手拍记录的是瞬间，单元记录的是完整的一次观察</span>。
+      </p>
+
+      <h3>三类常见结构，各有各的适用题材</h3>
+      <p>看多了会发现，平台上的作品大致落在三种结构里。判断一条片子值不值得投入时间，先看它属于哪一类：</p>
+      <ul>
+        <li><b>时间线型</b>：按真实时间推进，不加速不跳段。《凌晨四点的面馆》《夜班公交全程》都属于这类，优点是有沉浸感，缺点是前 3 分钟通常比较慢。</li>
+        <li><b>工序型</b>：按制作流程拆解，一步一段。《一根篾条劈八层》把 11 道工序压进 9 分钟，信息密度高，适合想学手艺的人。</li>
+        <li><b>路线型</b>：以空间位移为骨架，中途标明补给、路口、价格。《两天一夜山脊线》和《沿河骑三天》是这一类，实用价值通常大于观赏价值。</li>
+      </ul>
+
+      <h3>美食探店与生活纪录，边界其实很清楚</h3>
+      <p>两个分区经常被混为一谈，但看几条就能分出差别：</p>
+      <div class="compare">
+        <div class="compare-col a">
+          <header>美食探店 · 以「吃什么」为主</header>
+          <ul>
+            <li>核心信息是菜品、价格、出餐速度</li>
+            <li>通常一店一片或一街多店</li>
+            <li>判断标准：信息是否准确、有没有误导排队</li>
+            <li>代表条目：《骑楼下的六家老摊》《五点半的早点铺》</li>
+          </ul>
+        </div>
+        <div class="compare-col b">
+          <header>生活纪录 · 以「谁在做」为主</header>
+          <ul>
+            <li>核心信息是人、动机、日常节奏</li>
+            <li>通常一人一片，允许连载</li>
+            <li>判断标准：人物是否立得住、有没有回避困难</li>
+            <li>代表条目：《凌晨四点的面馆》《修表铺的一周》</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>时长不是越长越好</h3>
+      <p>
+        平台内 10 到 15 分钟的单元完成度最高。低于 5 分钟的作品往往来不及建立人物，
+        超过 25 分钟的则容易在中段失去推进力。看到一条 30 分钟以上的路线型作品，
+        可以先跳到片尾看作者有没有给出总结段落，有的话通常值得从头看。
+      </p>
+    </section>
+
+    <!-- 6 观看路径指南 -->
+    <section class="panel" id="guide" aria-labelledby="guide-h">
+      <div class="panel-head">
+        <h2 id="guide-h">第一次来，按这个顺序看<small>从入门到选定自己的分区</small></h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div><b>先看一条 10 分钟左右的生活纪录</b>
+          <p>推荐《凌晨四点的面馆》第 1 集。它能让你快速判断自己是否接受这种慢节奏、少旁白、以环境声为主的表达。</p></div>
+        </div>
+        <div class="step">
+          <div><b>再挑一条工序型作品做对照</b>
+          <p>《一根篾条劈八层》只有 9 分钟，信息密度高。看完你会清楚平台上的「讲清楚一件事」是什么标准。</p></div>
+        </div>
+        <div class="step">
+          <div><b>按兴趣选一个分区深入</b>
+          <p>喜欢人就留在生活纪录，喜欢走就转城市旅拍与户外行记，喜欢原理就进知识科普。三个方向的作品节奏差别很大。</p></div>
+        </div>
+        <div class="step">
+          <div><b>判断一条片子值不值得看完的三个信号</b>
+          <p>开头 60 秒有没有交代清楚对象；中段有没有出现具体数字或具体动作；片尾有没有给出一个明确结论而不是空镜收尾。</p></div>
+        </div>
+        <div class="step">
+          <div><b>比较同类条目时看这三个维度</b>
+          <p>信息准确度（价格、路线、工序是否可核对）、人物完整度（有没有拍到困难的部分）、声音处理（是否保留原声）。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 FAQ -->
+    <section class="panel" id="faq" aria-labelledby="faq-h">
+      <div class="panel-head">
+        <h2 id="faq-h">常见问题<small>关于分区、更新与判断标准</small></h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>生活纪录类单元一般多久更新一集？</summary>
+          <div class="ans">没有统一节奏，取决于作者的拍摄周期。跟拍型单元通常两到三周更新一集，因为需要真实时间跨度；<b>《凌晨四点的面馆》</b>是两周更一集，<b>《修表铺的一周》</b>则是拍完一次性放全。看连载单元时，作者主页会标注预估更新间隔。</div>
+        </details>
+        <details>
+          <summary>美食探店和生活纪录到底怎么区分？</summary>
+          <div class="ans">看片子的核心信息落在哪。<b>美食探店</b>回答的是「这家吃什么、多少钱、值不值得去」，重心在菜品与价格；<b>生活纪录</b>回答的是「这个人在做什么、为什么坚持」，重心在人物与动机。同一条街的两条片子可能分属两个分区，判断依据是主角是食物还是人。</div>
+        </details>
+        <details>
+          <summary>第一次接触，从哪一条开始看比较好？</summary>
+          <div class="ans">建议从 <b>《凌晨四点的面馆》第 1 集</b> 开始，11 分钟，节奏适中，人物交代清楚。如果想先看短一点的，<b>《同一机位拍了一整年》</b> 只有 2 分 40 秒，能快速感受平台的影像取向。</div>
+        </details>
+        <details>
+          <summary>路线型作品的「补给点位」信息可信吗？</summary>
+          <div class="ans">多数作者会标注拍摄月份，但点位会随季节和施工变化。<b>《两天一夜山脊线》</b>在片头注明了拍摄时间，并在评论区补充了后续变更；<b>《沿河骑三天》</b>则把两个施工绕行点单独剪成片段。出发前建议对照评论区的最新反馈。</div>
+        </details>
+        <details>
+          <summary>方言口述分区为什么一定要人工字幕？</summary>
+          <div class="ans">方言的语序和词汇与普通话差异较大，机器转写容易把关键地名和人名写错，直接影响口述史的可核对性。<b>《渡口搬了三次家》</b>的字幕由作者与讲述者家属共同校对，片尾还附了地名对照表，这是该分区的常规做法。</div>
+        </details>
+        <details>
+          <summary>影像实验分区的作品为什么都很短？</summary>
+          <div class="ans">这个分区接受的是片段式作品，不要求完整叙事，强调单一视角或单一手法，比如固定机位、延时、长镜。<b>《同一机位拍了一整年》</b>就是典型案例：365 天素材压成 2 分 40 秒，信息靠对比产生，拉长反而会削弱效果。目前该分区单条上限为 4 分钟。</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 8 用户评论 -->
+    <section class="panel" id="comments" aria-labelledby="comments-h">
+      <div class="panel-head">
+        <h2 id="comments-h">社区在聊什么<small>16 条来自单元页的评论</small></h2>
+      </div>
+      <div class="comments">
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#e8452c">林</span><b>林间小满</b><small>2 小时前</small></div><p>《凌晨四点的面馆》第二集里老陈说「机器压的没有手温」，这句我记了一整天。<em>手擀那一段特写给得真好</em>。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#1f6feb">周</span><b>周末不加班</b><small>3 小时前</small></div><p>按《沿江走九公里》的路线走了一半，渡口那段确实值得停。不过 4K 版本对网速要求有点高，手机上看会卡。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#0f7a5a">阿</span><b>阿竹的篾刀</b><small>5 小时前</small></div><p>《一根篾条劈八层》里第 7 道工序跳得有点快，实际劈到第八层很难一次成型。<em>希望后续能出一集慢放的</em>。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#b8860b">老</span><b>老城北门</b><small>6 小时前</small></div><p>《骑楼下的六家老摊》拍得实在，没有那种夸张的试吃反应。第三家我从小吃到大，价格和片子里说的一致。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#6b4fbb">苏</span><b>苏打水加冰</b><small>8 小时前</small></div><p>《两天一夜山脊线》的撤退点位标注很实用，但水源那条我上次去已经干了，建议作者更新一下。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#c2331d">陈</span><b>陈记镜头</b><small>9 小时前</small></div><p>谢谢大家对面馆系列的反馈。第三集已经在剪，会拍到老陈换新案板那一段，大概两周后上。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#2f6f8f">海</span><b>海边捡石头</b><small>11 小时前</small></div><p>《渡口搬了三次家》听到最后那段 1994 年的录音，突然就安静了。<em>方言口述这个分区是平台最有分量的地方</em>。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#8b5a2b">一</span><b>一只旧座钟</b><small>12 小时前</small></div><p>《机械钟为什么能走准》把擒纵机构讲得比我看过的书都清楚，不过游丝那部分还是有点绕，看了两遍。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#4a6f2f">南</span><b>南山夜行</b><small>14 小时前</small></div><p>《夜班公交全程》看着看着就睡着了，醒来发现还在放，居然有种真的坐了一夜车的感觉。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#a03b6b">麦</span><b>麦子熟了没</b><small>16 小时前</small></div><p>《五点半的早点铺》八分钟里老板就说了三句话，但比很多二十分钟的片子信息量都大。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#3c6e71">骑</span><b>骑行到天亮</b><small>18 小时前</small></div><p>《沿河骑三天》的住宿价格标得很实在，我照着一路住下来，实际差不超过 20 块。这种片子应该多一点。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#7a5c1e">窗</span><b>窗前有棵树</b><small>20 小时前</small></div><p>《同一机位拍了一整年》看第二遍才发现春天那段有个小孩在树下站了很久。这种细节只有固定机位才留得住。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#5a5f6b">慢</span><b>慢速快门</b><small>1 天前</small></div><p>影像实验分区的上限调到 4 分钟之后，有几条明显开始凑时长。个人觉得 3 分钟以内更合适。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#b04a2f">修</span><b>修表的老周</b><small>1 天前</small></div><p>《修表铺的一周》里那句「判断该不该修」说到点上了。这条街现在还剩四家铺子，希望有人接着拍下去。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#2f5d50">半</span><b>半夜吃面</b><small>1 天前</small></div><p>面馆系列节奏是慢，但慢得有道理。要是剪成三分钟的短视频，老陈那口汤就废了。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#8a4a8a">纸</span><b>纸页边角</b><small>2 天前</small></div><p>方言口述的字幕做得用心，地名还附了对照表。就是更新太慢了，一个季度才几条。</p></div>
+      </div>
+    </section>
+
+    <!-- 9 相关资讯 -->
+    <section class="panel" id="news" aria-labelledby="news-h">
+      <div class="panel-head">
+        <h2 id="news-h">站内资讯<small>分区规则与单元动态</small></h2>
+      </div>
+      <div class="news">
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/yiniu-zixun01/600/400" width="132" height="88" loading="lazy" alt="夜间城市街道拍摄现场">
+          <div>
+            <h3><a href="#updates">「城市夜行」旅拍单元启动征集</a></h3>
+            <time datetime="2026-11-28">2026-11-28</time>
+            <p>限定夜间线路类作品，单条 8 至 20 分钟，需保留环境原声。首批入选作品将在下月集中上架。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/yiniu-zixun02/600/400" width="132" height="88" loading="lazy" alt="方言讲述者与字幕校对现场">
+          <div>
+            <h3><a href="#faq">方言口述分区启用人工字幕校对规范</a></h3>
+            <time datetime="2026-11-27">2026-11-27</time>
+            <p>新规要求方言原声作品必须附人工校对字幕，并标注讲述者籍贯，机器转写不再作为上线依据。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/yiniu-zixun03/600/400" width="132" height="88" loading="lazy" alt="手工技艺拍摄中的手部特写">
+          <div>
+            <h3><a href="#featured">手工技艺分区周榜：《一根篾条劈八层》登顶</a></h3>
+            <time datetime="2026-11-26">2026-11-26</time>
+            <p>该片以 9.3 分成为分区年度最高评分作品，评论区围绕劈篾手法展开持续讨论。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/yiniu-zixun04/600/400" width="132" height="88" loading="lazy" alt="山脊徒步路线上的路径标记">
+          <div>
+            <h3><a href="#guide">户外行记分区新增路线信息标注建议</a></h3>
+            <time datetime="2026-11-25">2026-11-25</time>
+            <p>建议路线型作品在片头标注拍摄月份、水源状态与撤退点位，便于观众判断信息时效。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/yiniu-zixun05/600/400" width="132" height="88" loading="lazy" alt="固定机位拍摄的城市街角">
+          <div>
+            <h3><a href="#deep">影像实验分区时长上限调整为 4 分钟</a></h3>
+            <time datetime="2026-11-24">2026-11-24</time>
+            <p>调整后仍要求保持片段式结构，不接受完整叙事作品投稿，评审侧重单一手法的完成度。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/yiniu-zixun06/600/400" width="132" height="88" loading="lazy" alt="创作者在剪辑台前整理素材">
+          <div>
+            <h3><a href="#rank">创作者榜第 47 周：「陈记镜头」连续三周第一</a></h3>
+            <time datetime="2026-11-23">2026-11-23</time>
+            <p>榜单按单元完播率与评论互动综合排序，「竹下工坊」本周上升 9 位进入前五。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 10 相关推荐 -->
+    <section class="panel" id="related" aria-labelledby="related-h">
+      <div class="panel-head">
+        <h2 id="related-h">延伸方向<small>从已看条目往旁边走一步</small></h2>
+      </div>
+      <div class="rel-grid">
+        <a class="rel" href="#deep"><span class="rel-k">01</span><span><b>工序型短片合集</b><small>竹编、打铁、裱画、制秤</small></span></a>
+        <a class="rel" href="#guide"><span class="rel-k">02</span><span><b>一条街走完的路线片</b><small>老街、江岸、菜市场</small></span></a>
+        <a class="rel" href="#comments"><span class="rel-k">03</span><span><b>方言原声口述史</b><small>渡口、老厂、迁址记忆</small></span></a>
+        <a class="rel" href="#featured"><span class="rel-k">04</span><span><b>固定机位与延时实验</b><small>同一角度的一年</small></span></a>
+        <a class="rel" href="#news"><span class="rel-k">05</span><span><b>夜间线路拍摄</b><small>夜班公交、凌晨市场</small></span></a>
+        <a class="rel" href="#faq"><span class="rel-k">06</span><span><b>路线信息怎么核对</b><small>补给点、水源、撤退口</small></span></a>
+        <a class="rel" href="#deep"><span class="rel-k">07</span><span><b>小店纪录的拍法</b><small>单日跟拍与小周期跟拍</small></span></a>
+        <a class="rel" href="#rank"><span class="rel-k">08</span><span><b>长期连载单元</b><small>面馆、修表铺、早点铺</small></span></a>
+      </div>
+    </section>
+
+    <!-- 11 榜单 -->
+    <section class="panel" id="rank" aria-labelledby="rank-h">
+      <div class="panel-head">
+        <h2 id="rank-h">本周创作者榜<small>按单元完播率与互动综合排序</small></h2>
+        <a class="panel-more" href="#news">榜单规则 →</a>
+      </div>
+      <div class="rank-list">
+        <div class="rank"><span class="rank-n">1</span><div><b>陈记镜头</b><small>生活纪录 · 面馆系列连载中</small></div><span class="rank-val">9,842</span></div>
+        <div class="rank"><span class="rank-n">2</span><div><b>骑楼下的小陈</b><small>美食探店 · 老街与早点铺</small></div><span class="rank-val">8,315</span></div>
+        <div class="rank"><span class="rank-n">3</span><div><b>竹下工坊</b><small>手工技艺 · 竹编工序拆解</small></div><span class="rank-val">7,904</span></div>
+        <div class="rank"><span class="rank-n">4</span><div><b>沿江步道</b><small>城市旅拍 · 步行路线与环境声</small></div><span class="rank-val">7,206</span></div>
+        <div class="rank"><span class="rank-n">5</span><div><b>山脊线小队</b><small>户外行记 · 徒步补给与撤退点位</small></div><span class="rank-val">5,873</span></div>
+        <div class="rank"><span class="rank-n">6</span><div><b>一只旧座钟</b><small>知识科普 · 工具原理实物演示</small></div><span class="rank-val">5,120</span></div>
+        <div class="rank"><span class="rank-n">7</span><div><b>渡口老周</b><small>方言口述 · 口述史与旧录音</small></div><span class="rank-val">4,806</span></div>
+        <div class="rank"><span class="rank-n">8</span><div><b>慢速快门</b><small>影像实验 · 固定机位与延时</small></div><span class="rank-val">4,531</span></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 右辅助栏 -->
+  <aside class="side-col" aria-label="辅助信息">
+    <div class="side-box">
+      <h2>正在热看</h2>
+      <ul class="side-list">
+        <li><span class="num">1</span><div><b>凌晨四点的面馆 · 第 2 集</b><small>生活纪录 · 11:24</small></div></li>
+        <li><span class="num">2</span><div><b>骑楼下的六家老摊</b><small>美食探店 · 14:02</small></div></li>
+        <li><span class="num">3</span><div><b>一根篾条劈八层</b><small>手工技艺 · 09:11</small></div></li>
+        <li><span class="num">4</span><div><b>沿江走九公里</b><small>城市旅拍 · 18:37</small></div></li>
+        <li><span class="num">5</span><div><b>渡口搬了三次家</b><small>方言口述 · 16:05</small></div></li>
+      </ul>
+    </div>
+
+    <div class="side-box">
+      <h2>分区速查</h2>
+      <div class="side-tagcloud">
+        <a href="#category">竹编</a>
+        <a href="#category">老铺子</a>
+        <a href="#category">夜班公交</a>
+        <a href="#category">早点铺</a>
+        <a href="#category">山脊线</a>
+        <a href="#category">擒纵机构</a>
+        <a href="#category">渡口</a>
+        <a href="#category">固定机位</a>
+        <a href="#category">骑行路线</a>
+        <a href="#category">裱画</a>
+      </div>
+    </div>
+
+    <div class="side-box">
+      <h2>投稿提示</h2>
+      <div class="side-note">
+        <b>单元优先</b>
+        一条作品讲一个对象、一段时间、一个结论。允许连载，但每集应能独立看懂。
+      </div>
+      <div class="side-note" style="margin-top:9px">
+        <b>原声优先</b>
+        环境声与人物原声比配乐更有信息量，方言作品需附人工校对字幕。
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- 页尾 -->
+<footer class="site-foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="1" y="1" width="38" height="38" rx="11" fill="#e8452c"/>
+            <path d="M12 12.5v15c0 1 .9 1.7 1.9 1.2l12.4-7.5c.9-.6.9-1.9 0-2.5L13.9 11.3C12.9 10.8 12 11.5 12 12.5Z" fill="#fff"/>
+            <circle cx="30.5" cy="10.5" r="3.2" fill="#ffd9d0"/>
+          </svg>
+          <span class="brand-text">一牛<em>视频</em></span>
+        </div>
+        <p>以生活纪录为底色的短视频内容平台。八个分区、单元制投稿，关注普通人、老手艺与真实路线。</p>
+      </div>
+      <div class="foot-col">
+        <h3>内容分区</h3>
+        <ul>
+          <li><a href="#category">生活纪录</a></li>
+          <li><a href="#category">美食探店</a></li>
+          <li><a href="#category">城市旅拍</a></li>
+          <li><a href="#category">手工技艺</a></li>
+          <li><a href="#category">方言口述</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>看点入口</h3>
+        <ul>
+          <li><a href="#featured">本周精选</a></li>
+          <li><a href="#updates">上架动态</a></li>
+          <li><a href="#deep">单元结构解析</a></li>
+          <li><a href="#guide">观看路径</a></li>
+          <li><a href="#rank">创作者榜</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>社区与说明</h3>
+        <ul>
+          <li><a href="#comments">社区评论</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#news">站内资讯</a></li>
+          <li><a href="#related">延伸方向</a></li>
+          <li><a href="#overview">平台概览</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>页面中的条目名称、评分、热度与评论均为示例内容，用于展示分区结构与浏览方式。</span>
+      <span class="fb-links">
+        <a href="#top">回到顶部</a>
+        <span>© 2026 一牛视频</span>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var grid = document.getElementById('cardGrid');
+  var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll('.card')) : [];
+  var cats = Array.prototype.slice.call(document.querySelectorAll('#catGrid .cat'));
+  var note = document.getElementById('filterNote');
+  var noteText = document.getElementById('filterText');
+  var resetBtn = document.getElementById('filterReset');
+  var emptyTip = document.getElementById('emptyTip');
+  var input = document.getElementById('siteSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var activeCat = 'all';
+  var keyword = '';
+
+  function apply(){
+    var shown = 0;
+    cards.forEach(function(c){
+      var okCat = activeCat === 'all' || c.getAttribute('data-cat') === activeCat;
+      var text = (c.textContent || '').toLowerCase();
+      var okKey = !keyword || text.indexOf(keyword) !== -1;
+      var show = okCat && okKey;
+      c.classList.toggle('hide', !show);
+      if(show) shown++;
+    });
+    if(emptyTip) emptyTip.classList.toggle('show', shown === 0);
+    if(note){
+      var parts = [];
+      if(activeCat !== 'all') parts.push('分区：' + activeCat);
+      if(keyword) parts.push('关键词：「' + keyword + '」');
+      if(parts.length){
+        noteText.textContent = parts.join(' · ') + ' · 命中 ' + shown + ' 条';
+        note.classList.add('show');
+      } else {
+        noteText.textContent = '正在显示全部精选';
+        note.classList.remove('show');
+      }
+    }
+  }
+
+  cats.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      cats.forEach(function(b){ b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      activeCat = btn.getAttribute('data-filter') || 'all';
+      apply();
+      var target = document.getElementById('featured');
+      if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+
+  function doSearch(){
+    keyword = (input && input.value ? input.value : '').trim().toLowerCase();
+    apply();
+  }
+
+  if(searchBtn) searchBtn.addEventListener('click', doSearch);
+  if(input){
+    input.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+    });
+    input.addEventListener('input', function(){
+      if(!input.value){ keyword = ''; apply(); }
+    });
+  }
+  if(resetBtn){
+    resetBtn.addEventListener('click', function(){
+      activeCat = 'all';
+      keyword = '';
+      if(input) input.value = '';
+      cats.forEach(function(b){ b.classList.toggle('is-active', b.getAttribute('data-filter') === 'all'); });
+      apply();
+    });
+  }
+})();
+</script>
+</body>
+  </html>
